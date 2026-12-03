@@ -2,9 +2,62 @@
 
 <img width="1070" height="397" alt="Screenshot 2026-12-03 at 9 24 15 AM" src="https://github.com/user-attachments/assets/979f59d9-5ee8-401f-8880-1767bf9504ee" />
 
-The single-agent topology from the figure mirrors established agent-design patterns in which a reasoning model is surrounded by tools, retrieval, and memory [Anthropic]. We used this topology to build four specialized agents, covering different stages of the fuel development cycle, from fabrication and material specifications to irradiation performance analysis and computational modeling [CS Paper][Domain Science Paper].
+The single-agent topology from the figure mirrors established agent-design patterns in which a reasoning model is surrounded by tools, retrieval, and memory [[Anthropic](https://www.anthropic.com/engineering/building-effective-agents)]. 
+We used this topology to build four specialized agents, covering different stages of the fuel development cycle, from fabrication and material specifications to irradiation performance analysis and computational modeling [[CS Paper](https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a599/2lkuEeuI5So)] [Domain Science Paper].
 
 This repo presents an empty skeleton with the relevant skills and tools to build similar agents and a guide on what are the steps to build an expert in other domain science fields.
+
+## Architecture
+
+The architecture consists of six primary components: 
+1) _Foundation LLM_: the interchangeable reasoning core that plans, decomposes tasks, and decides which knowledge and skills to invoke
+2) _Knowledge Vault_: a structured, continuously updated repository of trusted domain references
+3) _Skill Library_: reusable procedural units that encapsulate validated, recurring operations
+4) _Models_: domain or surrogate models that skills invoke to generate or validate quantitative data
+5) _Hooks_: event-triggered routines for error handling, notification, and continual learning
+6) _Persistent Memory_: a log of interactions, plans, and outcomes that supports reuse and auditing
+
+The resources in this repo will be complemented by resources specific to a domain science and added over a foundation model to create the single agent.
+
+## Resources in this repo
+
+The files in this repo can be organized into 4 categories:
+
+1. Core Documentation
+- `CLAUDE.md` - Agent instructions with fillable placeholders
+- `README.md` - Human-facing project documentation
+- `TEMPLATE_GUIDE.md` - Step-by-step setup guide (15 min quickstart)
+- `.gitignore` - Standard ignore patterns
+
+2. Agent Configuration
+- `.claude/settings.json` - list of configured hooks
+- `.claude/hooks/immutability-guard.sh` - Blocks writes to protected dirs
+- `.claude/hooks/load-memory.sh` - Displays memory at session start
+- `.claude/memory/handoff.md` - Work state tracking template
+- `.claude/skills/README.md` - Skills creation guide
+- `.claude/skills/deep-read-template/skill.md` - Generic deep-read skill
+- `.claude/skills/deep-read-template/instructions.md` - 4-phase extraction procedure
+- `.mcp.json` - MCP server integration template
+
+3. Knowledge Base
+- `wiki/index.md` - Auto-generated catalog template
+- `wiki/hot.md` - Recent context cache (~500 words)
+- `wiki/overview.md` - Project structure explanation
+
+4. Automation
+- `scripts/validate_structure.py` - Validates agent setup
+- `scripts/README.md` - Scripts documentation
+
+
+### Knowledge vault
+
+
+
+## Guide on how to personalize this repo
+
+## Examples
+
+## Reference papers
 
 Please cite our paper if you are using this skeleton to build your agents:
 ```bibtex
@@ -24,6 +77,11 @@ month =Nov
 }
 ```
 
+**Acknowledgements**
+
+<img width="439" height="64" alt="Screenshot 2026-12-03 at 9 47 40 AM" src="https://github.com/user-attachments/assets/4bde6bd9-0f86-4f19-b1bf-be2178c6f0d9" />
+
+This research was supported by the Laboratory Directed Research and Development Program of Oak Ridge National Laboratory, and is based upon work supported by the U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing Research, via the RAPIDS Institute under the Scientific Discovery through Advanced Computing (SciDAC) program. This research used resources of  the  Oak  Ridge  Leadership  Computing  Facility, a DOE Office  of  Science  User  Facility  supported  under  Contract DE-AC05-00OR22725. 
 
 
 ```md
