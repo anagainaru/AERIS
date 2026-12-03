@@ -64,8 +64,7 @@ Open `CLAUDE.md` and replace all `[PLACEHOLDERS]`:
 
 ### Step 2: Fill in README.md
 
-Open `README.md` and replace:
-
+Move `TEMPLATE_README.md` to `README.md` and replace:
 - `[AGENT_NAME]` → Your agent's name
 - `[domain area]` → Your research domain
 - `[Research area 1-3]` → Specific research areas
