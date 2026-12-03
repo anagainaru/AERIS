@@ -1,9 +1,9 @@
 # Scientific agent skeleton
 
-<img width="1070" height="397" alt="Screenshot 2026-12-03 at 9 24 15 AM" src="https://github.com/user-attachments/assets/979f59d9-5ee8-401f-8880-1767bf9504ee" />
-
 The single-agent topology from the figure mirrors established agent-design patterns in which a reasoning model is surrounded by tools, retrieval, and memory [[Anthropic](https://www.anthropic.com/engineering/building-effective-agents)]. 
 We used this topology to build four specialized agents, covering different stages of the fuel development cycle, from fabrication and material specifications to irradiation performance analysis and computational modeling [[CS Paper](https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a599/2lkuEeuI5So)] [Domain Science Paper].
+
+<img width="1070" height="397" alt="Screenshot 2026-12-03 at 9 24 15 AM" src="https://github.com/user-attachments/assets/979f59d9-5ee8-401f-8880-1767bf9504ee" />
 
 This repo presents an empty skeleton with the relevant skills and tools to build similar agents and a guide on what are the steps to build an expert in other domain science fields.
 
@@ -94,12 +94,32 @@ cd my-research-agent
 
 3. Fill placeholders in CLAUDE.md and README.md
 
+```
 (Follow TEMPLATE_GUIDE.md for detailed instructions)
+```
 
 4. Start your LLM and start adding documents in `papers/raw` and datasets in `data/raw` and `data/ground_truth`
-`claude`
+   
+```
+claude
+```
+
+6. Once the documents are parsed and wiki is created, Obsidian can be used to visualize the knowledge graph
+
+```
+(Open Vault in Obsidian and point it to the root folder of the agent)
+```
 
 ## Examples
+
+The simplest example to start with is in folder `example/ana_agent`. Instead of storing the raw papers the `data/raw` folder contains the list of papers added to the knowledge vault. The example uses 9 papers and extracts concepts automatically without the help of an ontology (coming soon). It stores the semantic and structural data into md files and not yet a database (coming soon). 
+
+The knowledge graph visualized with Obsidian looks like:
+<img width="824" height="782" alt="Screenshot 2026-12-03 at 11 26 23 AM" src="https://github.com/user-attachments/assets/ae2dc70e-ee54-44bb-9e48-dfeb692704f3" />
+
+There are no specific skills, hooks or validation to this repo. It is a basic example of building the knowledge graph.
+
+More examples coming soon
 
 ## Reference papers
 
@@ -125,110 +145,4 @@ month =Nov
 
 <img width="439" height="64" alt="Screenshot 2026-12-03 at 9 47 40 AM" src="https://github.com/user-attachments/assets/4bde6bd9-0f86-4f19-b1bf-be2178c6f0d9" />
 
-This research was supported by the Laboratory Directed Research and Development Program of Oak Ridge National Laboratory, and is based upon work supported by the U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing Research, via the RAPIDS Institute under the Scientific Discovery through Advanced Computing (SciDAC) program. This research used resources of  the  Oak  Ridge  Leadership  Computing  Facility, a DOE Office  of  Science  User  Facility  supported  under  Contract DE-AC05-00OR22725. 
-
-
-```md
-# [AGENT_NAME]
-
-<!-- Documentation for humans to be filled by the domain scientist -->
-
-## Overview
-
-[Brief 2-3 sentence description of what this agent does and who it's for]
-
-## Domain
-
-This agent specializes in [domain area], supporting research in:
-
-- [Research area 1]
-- [Research area 2]
-- [Research area 3]
-
-## Quick Start
-
-### Prerequisites
-
-- Python [version]
-- [Other dependencies]
-- Access to [required data/systems]
-
-### Installation
-
-```bash
-# Clone or navigate to this agent directory
-cd [agent-name]
-
-# Install dependencies
-[installation commands]
-
-# Set up configuration (if needed)
-[configuration steps]
-```
-
-### Running the Agent
-
-```bash
-# Launch Claude Code in this directory
-claude
-```
-
-## Project Structure
-
-```
-[agent-name]/
-├── wiki/           # Knowledge base - the agent reads this first
-├── data/           # Input datasets and ground truth
-├── reports/        # Generated analysis outputs
-├── scripts/        # Automation utilities
-└── .claude/        # Agent configuration and skills
-```
-
-## Key Capabilities
-
-- **[Capability 1]**: [Description]
-- **[Capability 2]**: [Description]
-- **[Capability 3]**: [Description]
-
-## Usage Examples
-
-### Example 1: [Common Task]
-
-```
-[Description of task]
-[Example prompt or command]
-```
-
-### Example 2: [Common Task]
-
-```
-[Description of task]
-[Example prompt or command]
-```
-
-## Knowledge Base
-
-The `wiki/` directory contains compiled domain knowledge organized by:
-
-- `[section-1]/` — [what's in this section]
-- `[section-2]/` — [what's in this section]
-- `[section-3]/` — [what's in this section]
-
-Start with `wiki/index.md` for a complete catalog.
-
-## Contributing
-
-[Guidelines for adding new sources, updating knowledge, etc.]
-
-## Citation
-
-[How to cite this agent or its outputs]
-
-## License
-
-[License information]
-
-## Contact
-
-[Maintainer information]
-```
+This research was supported by the Laboratory Directed Research and Development Program of Oak Ridge National Laboratory, and is based upon work supported by the U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing Research, via the RAPIDS Institute under the Scientific Discovery through Advanced Computing (SciDAC) program through Los Alamos National Laboratory. 
