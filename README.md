@@ -48,9 +48,23 @@ The files in this repo can be organized into 4 categories:
 - `scripts/validate_structure.py` - Validates agent setup
 - `scripts/README.md` - Scripts documentation
 
-
 ### Knowledge vault
 
+The folder structure of the knowledge vault contains 3 main folders (but this can be flexible):
+- `papers/raw` contains the raw articles, reports, documents
+-  `data/` contains excel tables or other databases or file formats
+```
+data/
+├── ground_truth/       # Validated reference data (read-only)
+├── raw/                # Unprocessed input files
+├── processed/          # Cleaned/transformed data
+├── extracted/          # Outputs from deep-read/extraction skills
+```
+-  `wiki/` processed concepts from the raw papers (more details below) + a `log.md` file with the log of papers added
+
+<img width="1356" height="375" alt="Screenshot 2026-12-03 at 10 04 08 AM" src="https://github.com/user-attachments/assets/1343c1f5-38a9-4171-a9f0-263969b61d37" />
+
+There are three steps used to build the knowledge vault. For each paper added in the `raw/` folder:
 
 
 ## Guide on how to personalize this repo
