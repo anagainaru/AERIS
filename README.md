@@ -65,9 +65,39 @@ data/
 <img width="1356" height="375" alt="Screenshot 2026-12-03 at 10 04 08 AM" src="https://github.com/user-attachments/assets/1343c1f5-38a9-4171-a9f0-263969b61d37" />
 
 There are three steps used to build the knowledge vault. For each paper added in the `raw/` folder:
+- the `extract_pdf_text.py` script extracts structural information (sections, figures, tables components from a paper). This is a very simplistic script that does coarse grain extraction. The `Ana agent` in the example section is using this script.
 
+The fuel agents in the following section are using [[MinerU](https://github.com/opendatalab/mineru)] for a more complex structural extraction. 
+In order to use the same configuration  as the example agents, install MinerU (one-time, ~15 min) using pip or from the repo and download the models: `./env/bin/mineru-models-download -s modelscope -m pipeline`. Once this step is done, use `scripts/run_mineru_all.py` and `scripts/ingest_mineru.py`.
+
+- the `deep-read` skill parses the documents and extracts semantic concepts. It identifies concepts, findings, methods, methods, sources from every document.
+- the `obsidian` skill stored in `.obsidian` creates wiki pages and wiki links.
+```
+wiki/
+├── concepts/       # List of extracted concepts with details on each
+├── findings/       # List of extracted findings with details on each
+├── methods/        # List of extracted methods with details on each
+├── sources/        # List of documents with details on each
+```
 
 ## Guide on how to personalize this repo
+
+More details in `TEMPLATE_GUIDE.md`.
+
+1. Copy template
+```
+cp -r skeleton-agent my-research-agent
+cd my-research-agent
+```
+2. Validate structure
+`python scripts/validate_structure.py`
+
+3. Fill placeholders in CLAUDE.md and README.md
+
+(Follow TEMPLATE_GUIDE.md for detailed instructions)
+
+4. Start your LLM and start adding documents in `papers/raw` and datasets in `data/raw` and `data/ground_truth`
+`claude`
 
 ## Examples
 
