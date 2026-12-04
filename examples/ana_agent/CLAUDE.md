@@ -40,7 +40,6 @@ ana_agent/
 │
 ├── wiki/                  # THE KNOWLEDGE BASE
 │   ├── index.md           # Master catalog — read FIRST every query
-│   ├── hot.md             # Recent context cache (~500 words)
 │   ├── overview.md        # Project structure and layers
 │   ├── concepts/          # Concept nodes extracted from papers
 │   ├── methods/           # Methodology nodes
@@ -50,7 +49,6 @@ ana_agent/
 │
 ├── papers/                # Paper management
 │   ├── raw/               # **DROP PAPERS HERE** — inbox for new papers
-│   ├── citemaps/          # Citation maps per paper
 │   └── README.md          # Citation framework documentation
 │
 ├── data/                  # Structured data extracts
@@ -98,7 +96,6 @@ papers/raw/<paper_name>.pdf
                 Create papers/citemaps/<paper_name>.tsv
                 Map citation numbers to locations
                 Update wiki/index.md with new paper entry
-                Refresh wiki/hot.md with recent additions
 ```
 
 ### Track 1: Deep-Read Process
@@ -285,7 +282,6 @@ cite_num	location	description
 
 ```
 1. READ FIRST — before any task:
-   ├── wiki/hot.md          → Recent context and latest additions
    ├── wiki/index.md        → Catalog of all papers and nodes
    └── wiki/overview.md     → Knowledge graph structure
 
@@ -329,7 +325,6 @@ cite_num	location	description
 
 5. SESSION CLOSE:
    ├── Update sessions/TODO.md
-   ├── Refresh wiki/hot.md with latest changes
    └── Append to wiki/log.md (newest at TOP)
 ```
 

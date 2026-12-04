@@ -78,7 +78,6 @@ ana_agent/
 │
 ├── wiki/                 Your knowledge graph
 │   ├── index.md          Master catalog (read first)
-│   ├── hot.md            Recent updates cache
 │   ├── sources/          Per-paper deep-read notes
 │   ├── concepts/         Concept nodes (linked)
 │   ├── methods/          Methodology nodes (linked)
@@ -181,20 +180,9 @@ The agent compares definitions from multiple sources, showing how understanding 
 ## Best Practices
 
 1. **One paper at a time initially**: Let the agent build context before batch ingestion
-2. **Review wiki/hot.md**: Check recent extractions for accuracy
-3. **Refine connections**: Guide the agent to strengthen weak links
-4. **Ask synthesis questions**: "What patterns emerge across these 5 papers?"
-5. **Maintain TODO.md**: Track papers queued for ingestion
-
-## Knowledge Graph Growth
-
-As you add papers, the graph becomes richer:
-
-- **10 papers**: Basic concept clusters
-- **25 papers**: Clear methodological themes
-- **50+ papers**: Deep interconnections, emergent patterns
-
-The more papers ingested, the more powerful the cross-referencing becomes.
+2. **Refine connections**: Guide the agent to strengthen weak links
+3. **Ask synthesis questions**: "What patterns emerge across these 5 papers?"
+4. **Maintain TODO.md**: Track papers queued for ingestion
 
 ## Technical Details
 
@@ -225,6 +213,4 @@ Ana Agent uses standard Claude Code features. For help:
 - In-session: type `/help`
 - Documentation: https://github.com/anthropics/claude-code
 
----
 
-**Ready to start?** Drop a PDF in `papers/raw/` and begin building your knowledge graph.
