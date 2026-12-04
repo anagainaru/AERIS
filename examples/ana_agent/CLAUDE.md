@@ -8,7 +8,8 @@ This file provides guidance to Claude Code when working in `ana_agent/`.
 
 **Ana Agent** — Personal Research Knowledge Assistant
 
-This agent manages and builds a knowledge graph from personal research papers. Core capabilities:
+This agent manages and builds a knowledge graph from personal research papers related to data management, AI and agentic frameworks.
+Core capabilities:
 
 - **Paper Ingestion:** Process research papers into structured knowledge
 - **Knowledge Graph Construction:** Build interconnected concepts from paper content
@@ -455,10 +456,3 @@ Invoke with:
 3. Cross-reference sources as needed
 4. Synthesize answer with citations
 
----
-
-## Ready for Paper Ingestion
-
-Ana Agent is now configured and ready to build your personal research knowledge graph.
-
-**Next step:** Place a PDF in `papers/raw/` and I'll begin the ingestion pipeline.
