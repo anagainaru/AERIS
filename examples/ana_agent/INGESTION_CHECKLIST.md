@@ -19,6 +19,27 @@
 
 ---
 
+## Phase 1.5: Verify Source Claims (NEW - CRITICAL)
+
+**CATCH HALLUCINATIONS BEFORE THEY SPREAD**
+
+```bash
+python3 scripts/verify_source_claims.py wiki/sources/<paper_name>.md papers/raw/<paper_name>.txt
+```
+
+- [ ] Run verification script
+- [ ] Review report for unsupported claims
+- [ ] **If unsupported claims found:**
+  - [ ] Check PDF text manually
+  - [ ] Remove hallucinated content OR
+  - [ ] Add "[inference]" tag if reasonable extrapolation OR
+  - [ ] Mark with "(?)" if uncertain
+- [ ] Re-run until report shows 0 unsupported claims
+
+**Must pass before continuing to node extraction!**
+
+---
+
 ## Phase 2: Node Extraction (CRITICAL)
 
 **DO NOT SKIP — This creates the actual graph nodes!**

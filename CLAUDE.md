@@ -105,14 +105,15 @@ This agent researches [DOMAIN_AREA] under [SPECIFIC_CONDITIONS]. Core topics:
 [source_folder]/[file]
    │
    ├─ Track 1: [Deep-read skill/process name]
-   │            Agent reads with [tool/method], cross-references against [ground truth]
-   │            Produces: [output_file_location]
+   │            Agent uses deep-read-template skill
+   │            Produces: wiki/sources/<paper_name>.md
    │            Contains: [what sections/content]
    │
-   ├─ Track 2: [Automated extraction tool]
-   │            Pipeline: [tool_name] ([installation/command])
-   │            Produces: [output_location]
-   │            Contains: [structured markdown, tables, equations, figures]
+   ├─ Track 2: [Knowledge Graph Update]
+   │            Extract concepts, methods, findings
+   │            Create/update nodes in wiki/concepts/, wiki/methods/, wiki/findings/
+   │            Link to source paper
+   │            Cross-reference with existing nodes
    │
    └─ Track 3: [Validation/cross-check]
                 Cross-validates against: [ground_truth_source]

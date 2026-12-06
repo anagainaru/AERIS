@@ -292,6 +292,15 @@ cite_num	location	description
    ├── Invoke /ana_agent:deep-read-template on papers/raw/<paper>
    └── Create wiki/sources/<paper>.md with deep-read notes
    
+   Step 2a.5. VERIFY claims before propagating (CRITICAL - catches hallucinations):
+   ├── Run: python3 scripts/verify_source_claims.py wiki/sources/<paper>.md papers/raw/<paper>.txt
+   ├── Review verification report
+   ├── Fix ANY unsupported claims:
+   │   ├── Remove hallucinated definitions/acronyms
+   │   ├── Mark inferences with "[inference]" tag
+   │   └── Mark uncertainties with "(?)"
+   └── Re-run until 0 unsupported claims (must pass before continuing)
+
    Step 2b. Extract and CREATE all node files (do not leave broken links):
    ├── Scan source paper for ALL [[ConceptName]], [[MethodName]], [[FindingX]] wikilinks
    ├── For EACH wikilink, check if file exists
