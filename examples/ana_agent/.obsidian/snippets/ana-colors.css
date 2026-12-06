@@ -1,0 +1,42 @@
+/* Ana Agent - Color coding for knowledge graph nodes */
+
+/* Source papers - Blue */
+.tree-item[data-path^="wiki/sources/"] .tree-item-self .tree-item-inner {
+  color: #52a5e0 !important;
+  font-weight: 500;
+}
+
+/* Concepts - Purple */
+.tree-item[data-path^="wiki/concepts/"] .tree-item-self .tree-item-inner {
+  color: #a852e0 !important;
+  font-weight: 500;
+}
+
+/* Methods - Green */
+.tree-item[data-path^="wiki/methods/"] .tree-item-self .tree-item-inner {
+  color: #52e0a8 !important;
+  font-weight: 500;
+}
+
+/* Findings - Orange */
+.tree-item[data-path^="wiki/findings/"] .tree-item-self .tree-item-inner {
+  color: #e0a852 !important;
+  font-weight: 500;
+}
+
+/* Index/meta pages - Gray */
+.tree-item[data-path="wiki/index.md"] .tree-item-self .tree-item-inner,
+.tree-item[data-path="wiki/hot.md"] .tree-item-self .tree-item-inner,
+.tree-item[data-path="wiki/overview.md"] .tree-item-self .tree-item-inner,
+.tree-item[data-path="wiki/log.md"] .tree-item-self .tree-item-inner {
+  color: #808080 !important;
+  font-weight: 600;
+}
+
+/* Tag pills */
+a.tag[href="#HPC"] { background-color: #52a5e0; color: white; }
+a.tag[href="#AI"] { background-color: #a852e0; color: white; }
+a.tag[href="#multimodal-LLM"] { background-color: #e052a8; color: white; }
+a.tag[href="#visualization"] { background-color: #52e0a8; color: white; }
+a.tag[href="#monitoring"] { background-color: #e0a852; color: white; }
+a.tag[href="#simulation"] { background-color: #52a8e0; color: white; }
